@@ -1,5 +1,3 @@
-version: "2.2"
-
 services:
   event:
     build:
@@ -14,10 +12,16 @@ services:
       MYSQL_ADDON_HOST: dbevent
       MYSQL_ADDON_PORT: 3306
       WP_DEBUG: 1
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
     volumes:
       - ./:/var/www/html
     links:
       - dbevent
+      - redis
+
+  redis:
+    image: redis:7-alpine
 
   dbevent:
     build: ./docker/dockerfiles/mysql_event

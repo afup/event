@@ -16,7 +16,8 @@
         "wpackagist-plugin/mcp-adapter": "^0.7.2",
         "wpackagist-plugin/enable-abilities-for-mcp": "^2.17",
         "inpsyde/wp-translation-downloader": "^2.6",
-        "wpackagist-plugin/redirection": "^5.10"
+        "wpackagist-plugin/redirection": "^5.10",
+        "wpackagist-plugin/redis-cache": "^3.0"
     },
     "repositories": [
         {

@@ -101,6 +101,18 @@ define('DISALLOW_FILE_EDIT', true);
 // depuis l'admin (les changements seraient perdus au prochain déploiement Clever Cloud)
 define('DISALLOW_FILE_MODS', true);
 
+// Cache objet Redis (extension redis-cache) : actif seulement si un Redis est fourni à l'application.
+// Sans Redis, le drop-in object-cache.php est court-circuité et WordPress garde son cache interne.
+if (getenv('REDIS_HOST')) {
+    define('WP_REDIS_HOST', getenv('REDIS_HOST'));
+    define('WP_REDIS_PORT', (int) (getenv('REDIS_PORT') ?: 6379));
+    if (getenv('REDIS_PASSWORD')) {
+        define('WP_REDIS_PASSWORD', getenv('REDIS_PASSWORD'));
+    }
+} else {
+    define('WP_REDIS_DISABLED', true);
+}
+
 
 /* C'est tout, ne touchez pas à ce qui suit ! Bon blogging ! */
 

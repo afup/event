@@ -10,6 +10,8 @@ RUN apt-get update && \
         wget && \
     docker-php-ext-configure gd --with-freetype=/usr/include/ --with-jpeg=/usr/include/ && \
     docker-php-ext-install pdo_mysql mysqli zip gd && \
+    pecl install redis && \
+    docker-php-ext-enable redis && \
     apt-get remove -y \
         libfreetype6-dev \
         libjpeg62-turbo-dev \

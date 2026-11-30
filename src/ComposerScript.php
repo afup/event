@@ -21,6 +21,8 @@ class ComposerScript
         return [
             $baseDir . '/resources/uploads' => $wordpressDir  . '/wp-content/uploads',
             $baseDir . '/resources/mu-plugins' => $wordpressDir . '/wp-content/mu-plugins',
+            // Drop-in du cache objet Redis : chemin relatif, pour que le lien reste valide quel que soit le dossier de l'application
+            'plugins/redis-cache/includes/object-cache.php' => $wordpressDir . '/wp-content/object-cache.php',
         ];
     }
 
