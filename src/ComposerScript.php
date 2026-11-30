@@ -20,6 +20,7 @@ class ComposerScript
     {
         return [
             $baseDir . '/resources/uploads' => $wordpressDir  . '/wp-content/uploads',
+            $baseDir . '/resources/mu-plugins' => $wordpressDir . '/wp-content/mu-plugins',
         ];
     }
 
